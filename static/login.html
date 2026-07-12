@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知时节 - 登录</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .login-page {
+      display: flex;
+      height: 100vh;
+    }
+    .login-brand {
+      flex: 1;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 50%, #0F172A 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-brand::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(37,99,235,0.1) 0%, transparent 50%);
+    }
+    .login-brand-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .login-brand-title {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #F8FAFC;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+    .login-brand-subtitle {
+      font-size: 1.125rem;
+      color: #94A3B8;
+      margin-bottom: 0;
+    }
+    .login-form-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      background-color: var(--bg-primary);
+    }
+    .login-form-wrapper {
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-form-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .login-form-desc {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    .login-form .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .login-form .btn {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1.05rem;
+      margin-top: 0.5rem;
+    }
+    .login-form-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      .login-page {
+        flex-direction: column;
+      }
+      .login-brand {
+        flex: none;
+        padding: 2rem 1rem;
+      }
+      .login-brand-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <!-- 左侧品牌区 -->
+    <div class="login-brand">
+      <div class="login-brand-content">
+        <h1 class="login-brand-title">知时节</h1>
+        <p class="login-brand-subtitle">大学生活动日历平台 - 让每一场竞赛都有你的身影</p>
+      </div>
+    </div>
+    <!-- 右侧表单区 -->
+    <div class="login-form-section">
+      <div class="login-form-wrapper">
+        <h2 class="login-form-title">欢迎回来</h2>
+        <p class="login-form-desc">登录你的账号，继续探索精彩活动</p>
+        <form class="login-form" id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="account">手机号 / 邮箱</label>
+            <input type="text" class="form-input" id="account" placeholder="请输入手机号或邮箱" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">密码</label>
+            <input type="password" class="form-input" id="password" placeholder="请输入密码" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="login-btn">登录</button>
+        </form>
+        <div class="login-form-footer">
+          没有账号？<a href="/register.html">去注册</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* 如果已登录，跳转到首页 */
+      if (localStorage.getItem('token')) {
+        window.location.href = '/index.html';
+        return;
+      }
+      const form = document.getElementById('login-form');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const account = document.getElementById('account').value.trim();
+        const password = document.getElementById('password').value.trim();
+        if (!account || !password) {
+          Toast.warning('请填写账号和密码');
+          return;
+        }
+        const btn = document.getElementById('login-btn');
+        btn.disabled = true;
+        btn.textContent = '登录中...';
+        try {
+          const res = await API.auth.login(account, password);
+          localStorage.setItem('token', res.token);
+          localStorage.setItem('user', JSON.stringify(res.user));
+          Toast.success('登录成功');
+          setTimeout(() => { window.location.href = '/index.html'; }, 500);
+        } catch (err) {
+          Toast.error(err.message || '登录失败');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '登录';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

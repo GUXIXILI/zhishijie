@@ -1,0 +1,97 @@
+# ========== 环境变量与敏感配置 ==========
+.env
+.env.local
+.env.*.local
+*.secret
+secrets/
+
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ========== 虚拟环境 ==========
+# 项目已使用 deps/venv，若本地另有虚拟环境也请忽略
+deps/venv/
+venv/
+ENV/
+env/
+.venv/
+
+# ========== 数据库 ==========
+# SQLite 数据库文件及备份
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+*.sqlite
+*.sqlite3
+
+# ========== 日志 ==========
+logs/
+*.log
+log/
+
+# ========== 上传文件与静态资源构建产物 ==========
+uploads/
+static/dist/
+node_modules/
+
+# ========== IDE / 编辑器 ==========
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ========== 测试与临时文件 ==========
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.tmp
+*.temp
+*.bak
+temp/
+tmp/
+
+# ========== TRAE 内部文档与规格 ==========
+.trae/
+
+# ========== 项目文档（非运行必需）==========
+docs/
+
+# ========== 临时截图与构建产物 ==========
+*.png
+*.jpg
+*.jpeg
+*.gif
+static/dist/
+
+# ========== 依赖目录本体（保留 requirements.txt）==========
+deps/
+
+# ========== 数据库目录（首次运行会自动初始化）==========
+database/

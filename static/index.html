@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>知时节 - 大学生活动日历</title>
+  <link rel="stylesheet" href="/css/base.css?v=4">
+  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/calendar.css?v=4">
+  <link rel="stylesheet" href="/css/chat.css?v=4">
+  <link rel="stylesheet" href="/css/admin.css?v=4">
+</head>
+<body>
+  <!-- ==================== 顶部导航栏 ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="#/home" class="nav-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">知时节</span>
+      </a>
+
+      <!-- 主导航菜单：首页、日历、匹配、搜索 -->
+      <div class="nav-menu" id="navMenu">
+        <a href="#/home" class="nav-link" data-route="/home">首页</a>
+        <a href="#/calendar" class="nav-link" data-route="/calendar">日历</a>
+        <a href="#/matching" class="nav-link" data-route="/matching">匹配</a>
+        <a href="#/search" class="nav-link" data-route="/search">搜索</a>
+      </div>
+
+      <!-- 全局搜索框 -->
+      <div class="nav-search" id="navSearch">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="text" id="globalSearchInput" placeholder="搜索活动、竞赛、主办方...">
+      </div>
+
+      <div class="nav-calendar-switch" id="calendarSwitch">
+        <button class="switch-btn active" data-calendar="default">默认日历</button>
+        <button class="switch-btn" data-calendar="favorites">自选日历</button>
+      </div>
+    </div>
+    <div class="nav-right">
+      <!-- 页面设置按钮 -->
+      <button class="nav-icon-btn" id="settingsBtn" title="页面设置">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+      <!-- 页面设置浮窗 -->
+      <div class="settings-dropdown" id="settingsDropdown">
+        <div class="settings-dropdown-title">主题设置</div>
+        <div class="theme-options">
+          <button class="theme-option" data-theme="light">
+            <span class="theme-icon">☀️</span>
+            <span>浅色主题</span>
+          </button>
+          <button class="theme-option" data-theme="dark">
+            <span class="theme-icon">🌙</span>
+            <span>深色主题</span>
+          </button>
+        </div>
+      </div>
+
+      <a href="#/chat/world" class="nav-icon-btn" title="世界聊天">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </a>
+      <button class="nav-icon-btn" id="notificationBtn" title="消息通知">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notification-badge" id="notifBadge" style="display:none">0</span>
+      </button>
+      <!-- 未登录 -->
+      <div class="nav-auth" id="navAuth" style="display:none">
+        <button class="btn btn-primary btn-sm" onclick="App.navigate('/login')">登录 / 注册</button>
+      </div>
+      <!-- 已登录 -->
+      <div class="nav-user" id="navUser" style="display:none">
+        <img class="nav-avatar" id="navAvatar" src="" alt="头像">
+        <span class="nav-nickname" id="navNickname"></span>
+        <span class="nav-uid" id="navUid"></span>
+        <div class="nav-dropdown" id="navDropdown">
+          <a href="#/profile">个人中心</a>
+          <a href="#/chat/world">世界聊天</a>
+          <a href="#/admin/users" class="admin-only" id="adminEntry" style="display:none">后台管理</a>
+          <a href="#/publish" class="organizer-only" id="publishEntry" style="display:none">发布活动</a>
+          <a href="#" onclick="App.logout()">退出登录</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 主内容区 ==================== -->
+  <main class="main-content" id="mainContent">
+    <!-- 由 SPA 路由动态渲染 -->
+  </main>
+
+  <!-- ==================== Toast 通知容器 ==================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ==================== Modal 弹窗容器 ==================== -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <button class="modal-close" onclick="Modal.close()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 全局浮动聊天容器 ==================== -->
+  <div id="globalChatFloat"></div>
+
+  <!-- ==================== AI 助手悬浮按钮 ==================== -->
+  <button class="ai-fab" id="aiFab" onclick="AI.toggle()" title="AI活动助手">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/>
+      <circle cx="12" cy="14" r="1.5" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <!-- AI 聊天窗口 -->
+  <div class="ai-chat-window" id="aiChatWindow" style="display:none">
+    <div class="ai-chat-header">
+      <span>🤖 AI活动助手</span>
+      <button class="ai-chat-close" onclick="AI.toggle()">&times;</button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages"></div>
+    <div class="ai-chat-input">
+      <input type="text" id="aiChatInput" placeholder="输入你的问题..." onkeydown="if(event.key==='Enter')AI.send()">
+      <button onclick="AI.send()">发送</button>
+    </div>
+  </div>
+
+  <!-- ==================== 脚本引入 ==================== -->
+  <script src="/js/utils.js?v=4"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/auth.js?v=4"></script>
+  <script src="/js/calendar.js?v=4"></script>
+  <script src="/js/activity.js?v=4"></script>
+  <script src="/js/matching.js?v=4"></script>
+  <script src="/js/chat.js?v=4"></script>
+  <script src="/js/admin.js?v=4"></script>
+  <script src="/js/ai.js?v=4"></script>
+  <script src="/js/theme.js?v=4"></script>
+  <script src="/js/search.js?v=4"></script>
+  <script src="/js/home.js?v=4"></script>
+  <script src="/js/app.js?v=4"></script>
+</body>
+</html>
